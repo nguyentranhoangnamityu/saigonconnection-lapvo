@@ -1,0 +1,16 @@
+{
+  "name": "saigonconnection-lapvo",
+  "version": "1.0.0",
+  "description": "Trang web giới thiệu Anh Ngữ Saigon Connection - Cơ sở Lập Vò, Đồng Tháp",
+  "main": "index.html",
+  "scripts": {
+    "dev": "npx -y serve . -p 3000"
+  },
+  "keywords": [
+    "saigonconnection",
+    "lapvo",
+    "english"
+  ],
+  "author": "Saigon Connection Lấp Vò",
+  "license": "ISC"
+}
