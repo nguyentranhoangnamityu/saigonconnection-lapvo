@@ -1015,9 +1015,12 @@ h1, h2, h3, h4, h5, h6 {
 .course-meta {
   font-size: 10px;
   font-weight: 900;
-  letter-spacing: 1px;
+  letter-spacing: 0.8px;
   color: var(--color-text-muted);
   margin-bottom: 8px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .course-title {
@@ -2516,4 +2519,397 @@ h1, h2, h3, h4, h5, h6 {
       transform: translateX(0);
     }
   }
+}
+
+/* ============================================================
+   17. DECORATIVE HERO BACKGROUND PLANES
+   ============================================================ */
+.deco-plane {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.deco-plane-1 {
+  width: 160px;
+  height: 160px;
+  top: 8%;
+  left: 3%;
+  animation: decoFly1 18s infinite ease-in-out;
+}
+
+.deco-plane-2 {
+  width: 120px;
+  height: 120px;
+  bottom: 15%;
+  left: 8%;
+  animation: decoFly2 22s infinite ease-in-out;
+}
+
+.deco-plane-3 {
+  width: 90px;
+  height: 90px;
+  top: 55%;
+  right: 3%;
+  animation: decoFly3 16s infinite ease-in-out;
+}
+
+@keyframes decoFly1 {
+  0%   { transform: translate(0, 0) rotate(-8deg); }
+  33%  { transform: translate(30px, -20px) rotate(-5deg); }
+  66%  { transform: translate(15px, 10px) rotate(-10deg); }
+  100% { transform: translate(0, 0) rotate(-8deg); }
+}
+
+@keyframes decoFly2 {
+  0%   { transform: translate(0, 0) rotate(5deg); opacity: 0.7; }
+  50%  { transform: translate(40px, -30px) rotate(3deg); opacity: 1; }
+  100% { transform: translate(0, 0) rotate(5deg); opacity: 0.7; }
+}
+
+@keyframes decoFly3 {
+  0%   { transform: translate(0, 0) rotate(-12deg) scale(1); }
+  40%  { transform: translate(-25px, -20px) rotate(-8deg) scale(1.05); }
+  100% { transform: translate(0, 0) rotate(-12deg) scale(1); }
+}
+
+/* ============================================================
+   18. SCROLLING FLIGHT RIBBON DIVIDER
+   ============================================================ */
+.flight-ribbon {
+  background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-primary) 100%);
+  padding: 14px 0;
+  overflow: hidden;
+}
+
+.ribbon-track {
+  overflow: hidden;
+  white-space: nowrap;
+}
+
+.ribbon-inner {
+  display: inline-flex;
+  gap: 28px;
+  align-items: center;
+  animation: ribbonScroll 28s linear infinite;
+  white-space: nowrap;
+}
+
+.ribbon-inner span {
+  font-size: 13px;
+  font-weight: 800;
+  color: rgba(255,255,255,0.92);
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  flex-shrink: 0;
+}
+
+.ribbon-inner span:nth-child(even) {
+  color: var(--color-accent);
+  font-size: 16px;
+}
+
+@keyframes ribbonScroll {
+  0%   { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ============================================================
+   19. CREW / CAPTAIN CARDS SECTION
+   ============================================================ */
+.crew-section {
+  padding: 100px 0;
+  background: linear-gradient(180deg, var(--color-bg-warm) 0%, #edf2ff 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.crew-section::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: radial-gradient(rgba(0, 168, 232, 0.04) 1.5px, transparent 1.5px);
+  background-size: 28px 28px;
+  pointer-events: none;
+}
+
+.crew-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 30px;
+  position: relative;
+  z-index: 2;
+}
+
+@media (min-width: 640px) {
+  .crew-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 1025px) {
+  .crew-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+/* Individual crew card */
+.crew-card {
+  background: var(--color-bg-white);
+  border-radius: var(--radius-lg);
+  padding: 36px 28px 0 28px;
+  box-shadow: var(--shadow-md);
+  border: 1px solid var(--color-border);
+  position: relative;
+  overflow: hidden;
+  transition: var(--transition-smooth);
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.crew-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 5px;
+  background: linear-gradient(90deg, var(--color-sky) 0%, var(--color-primary) 100%);
+}
+
+.crew-card:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 24px 50px rgba(0,0,0,0.12);
+}
+
+/* Featured Chief Captain */
+.crew-card-featured {
+  background: linear-gradient(145deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+  border-color: var(--color-accent);
+  box-shadow: 0 10px 40px rgba(252,185,0,0.2);
+}
+
+.crew-card-featured::before {
+  background: linear-gradient(90deg, var(--color-accent) 0%, #ffda63 100%);
+}
+
+.crew-card-featured .crew-name { color: #ffffff; }
+.crew-card-featured .crew-desc { color: rgba(255,255,255,0.75); }
+.crew-card-featured .crew-origin { color: rgba(255,255,255,0.6); }
+
+/* Animated mini plane decoration top-right of each card */
+.crew-plane-deco {
+  position: absolute;
+  top: 16px;
+  right: 20px;
+  font-size: 22px;
+  opacity: 0.12;
+  animation: crewPlaneDrift 6s ease-in-out infinite;
+  pointer-events: none;
+  transition: opacity 0.3s;
+}
+
+.crew-card:hover .crew-plane-deco {
+  opacity: 0.45;
+  animation-duration: 2.5s;
+}
+
+@keyframes crewPlaneDrift {
+  0%, 100% { transform: translate(0, 0) rotate(-10deg); }
+  50%       { transform: translate(5px, -6px) rotate(-5deg); }
+}
+
+/* Avatar area */
+.crew-avatar {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.avatar-ring {
+  width: 90px;
+  height: 90px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--color-sky-light) 0%, #ddeeff 100%);
+  border: 3px solid var(--color-sky);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 44px;
+  box-shadow: 0 8px 20px rgba(0,168,232,0.18);
+  transition: var(--transition-smooth);
+}
+
+.crew-card:hover .avatar-ring {
+  transform: scale(1.08);
+  box-shadow: 0 12px 30px rgba(0,168,232,0.35);
+}
+
+.avatar-ring-gold {
+  background: linear-gradient(135deg, #fff8e1 0%, #ffe082 100%);
+  border-color: var(--color-accent);
+  box-shadow: 0 8px 20px rgba(252,185,0,0.25);
+}
+
+.crew-card:hover .avatar-ring-gold {
+  box-shadow: 0 12px 30px rgba(252,185,0,0.5);
+}
+
+/* Rank badge */
+.crew-badge-rank {
+  background: linear-gradient(135deg, var(--color-sky) 0%, #0077b6 100%);
+  color: #fff;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.5px;
+  padding: 4px 12px;
+  border-radius: 50px;
+  text-transform: uppercase;
+}
+
+.crew-badge-chief {
+  background: linear-gradient(135deg, var(--color-accent) 0%, #e0a300 100%);
+  color: #1a1a2e;
+}
+
+/* Crew text info */
+.crew-info {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-grow: 1;
+}
+
+.crew-name {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--color-text-dark);
+  text-align: center;
+  margin: 0;
+  line-height: 1.3;
+}
+
+.crew-origin {
+  font-size: 13px;
+  color: var(--color-text-muted);
+  text-align: center;
+  font-weight: 500;
+  margin: 0;
+}
+
+.crew-tags {
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.crew-tag {
+  background: rgba(0,168,232,0.08);
+  color: var(--color-sky);
+  border: 1px solid rgba(0,168,232,0.2);
+  font-size: 10.5px;
+  font-weight: 800;
+  padding: 3px 10px;
+  border-radius: 50px;
+  letter-spacing: 0.5px;
+}
+
+.crew-card-featured .crew-tag {
+  background: rgba(252,185,0,0.12);
+  color: var(--color-accent);
+  border-color: rgba(252,185,0,0.3);
+}
+
+.crew-desc {
+  font-size: 13.5px;
+  color: var(--color-text-muted);
+  line-height: 1.65;
+  text-align: center;
+  margin: 0 0 6px;
+}
+
+/* Boarding pass style footer on crew card */
+.crew-boarding-pass {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-bg-warm);
+  border-top: 1px dashed var(--color-border);
+  margin: 0 -28px;
+  padding: 10px 22px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.8px;
+}
+
+.crew-card-featured .crew-boarding-pass {
+  background: rgba(255,255,255,0.06);
+  border-top-color: rgba(255,255,255,0.1);
+}
+
+.cbp-flight {
+  color: var(--color-text-muted);
+  text-transform: uppercase;
+}
+
+.crew-card-featured .cbp-flight { color: rgba(255,255,255,0.5); }
+
+.cbp-status.status-boarding {
+  color: #2ec4b6;
+  font-weight: 900;
+  animation: statusPulse 2s ease-in-out infinite;
+}
+
+@keyframes statusPulse {
+  0%, 100% { opacity: 1; }
+  50%       { opacity: 0.45; }
+}
+
+/* Floating large planes in section background */
+.crew-deco-planes {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.cdp { position: absolute; opacity: 0.1; }
+
+.cdp-left {
+  left: -30px;
+  top: 45%;
+  transform: translateY(-50%) rotate(-18deg);
+  animation: cdpFloat 12s ease-in-out infinite;
+}
+
+.cdp-right {
+  right: -15px;
+  bottom: 18%;
+  transform: rotate(14deg);
+  animation: cdpFloat 16s ease-in-out infinite reverse;
+}
+
+@keyframes cdpFloat {
+  0%, 100% { transform: translateY(0) rotate(-18deg); }
+  50%       { transform: translateY(-35px) rotate(-12deg); }
+}
+
+/* Scroll-driven reveal for crew cards */
+@supports (animation-timeline: view()) {
+  .crew-card {
+    animation: revealFromBottom 0.85s both;
+    animation-timeline: view();
+    animation-range: entry 5% cover 28%;
+  }
+}
+
+/* Responsive adjustments */
+@media (max-width: 1024px) {
+  .crew-section { padding: 70px 0; }
+  .crew-deco-planes { display: none; }
+}
+
+@media (max-width: 768px) {
+  .deco-plane { display: none; }
+  .ribbon-inner { animation-duration: 16s; }
+  .crew-section { padding: 50px 0; }
 }

@@ -79,9 +79,10 @@
       <nav class="desktop-nav" aria-label="Desktop Menu">
         <ul class="nav-list">
           <li><a href="#trang-chu" class="nav-link active">Trang Chủ</a></li>
-          <li><a href="#mo-hinh-san-bay" class="nav-link">Mô Hình Sân Bay</a></li>
-          <li><a href="#chuong-trinh-hoc" class="nav-link">Chặng Bay (Khóa Học)</a></li>
-          <li><a href="#mua-he-tri-thuc" class="nav-link">Mùa Hè Tri Thức</a></li>
+          <li><a href="#mo-hinh-san-bay" class="nav-link">Mô Hình</a></li>
+          <li><a href="#chuong-trinh-hoc" class="nav-link">Chặng Bay</a></li>
+          <li><a href="#phi-hanh-doan" class="nav-link">Phi Hành Đoàn</a></li>
+          <li><a href="#mua-he-tri-thuc" class="nav-link">Mùa Hè</a></li>
           <li><a href="#faq" class="nav-link">Hỏi Đáp</a></li>
           <li><a href="#lien-he" class="nav-link">Liên Hệ</a></li>
         </ul>
@@ -117,6 +118,7 @@
         <li><a href="#trang-chu" class="mobile-nav-link">Trang Chủ</a></li>
         <li><a href="#mo-hinh-san-bay" class="mobile-nav-link">Mô Hình Sân Bay</a></li>
         <li><a href="#chuong-trinh-hoc" class="mobile-nav-link">Chặng Bay (Khóa Học)</a></li>
+        <li><a href="#phi-hanh-doan" class="mobile-nav-link">Phi Hành Đoàn</a></li>
         <li><a href="#mua-he-tri-thuc" class="mobile-nav-link">Mùa Hè Tri Thức</a></li>
         <li><a href="#faq" class="mobile-nav-link">Hỏi Đáp</a></li>
         <li><a href="#lien-he" class="mobile-nav-link">Liên Hệ</a></li>
@@ -141,6 +143,16 @@
         <div class="bg-shape circle-1"></div>
         <div class="bg-shape circle-2"></div>
         <div class="bg-shape grid-pattern"></div>
+        <!-- Decorative animated planes in hero background -->
+        <div class="deco-plane deco-plane-1" aria-hidden="true">
+          <svg viewBox="0 0 80 80" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M10 40 L70 10 L60 40 L70 70 Z" fill="#b53235" opacity="0.12"/><path d="M60 40 L40 35 L40 45 Z" fill="#fcb900" opacity="0.2"/></svg>
+        </div>
+        <div class="deco-plane deco-plane-2" aria-hidden="true">
+          <svg viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M8 30 L52 8 L46 30 L52 52 Z" fill="#00a8e8" opacity="0.1"/><path d="M46 30 L30 26 L30 34 Z" fill="#fcb900" opacity="0.15"/></svg>
+        </div>
+        <div class="deco-plane deco-plane-3" aria-hidden="true">
+          <svg viewBox="0 0 50 50" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M6 25 L44 6 L38 25 L44 44 Z" fill="#b53235" opacity="0.08"/></svg>
+        </div>
       </div>
       <div class="hero-container container">
         <div class="hero-content">
@@ -337,6 +349,7 @@
             <div class="course-badge age-bird">Từ 6 - 12 tuổi</div>
             <div class="course-card-content">
               <div class="course-meta">✈️ FLIGHT: SGC-06 | GATE 02 | STATUS: ON TIME</div>
+              <style>.course-title { font-size: 1.1rem; font-weight: 800; margin-bottom: 8px; line-height: 1.3; }</style>
               <h3 class="course-title">Chặng 2: Cambridge Quốc Tế</h3>
               <p class="course-desc font-alt text-italic">"Bứt phá học thuật, chinh phục đỉnh cao"</p>
               <p class="course-details">
@@ -394,6 +407,115 @@
               </div>
             </div>
           </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ✈️ FLIGHT RIBBON DIVIDER -->
+    <div class="flight-ribbon" aria-hidden="true">
+      <div class="ribbon-track">
+        <div class="ribbon-inner">
+          <span>✈️ SGC-LVO</span><span>•</span><span>🎟️ BOARDING PASS</span><span>•</span>
+          <span>🧑‍✈️ CAPTAIN APPROVED</span><span>•</span><span>✈️ FIRST CLASS</span><span>•</span>
+          <span>📕 HỘ CHIẾU SGC</span><span>•</span><span>🛫 GATE OPEN</span><span>•</span>
+          <span>✈️ SGC-LVO</span><span>•</span><span>🎟️ BOARDING PASS</span><span>•</span>
+          <span>🧑‍✈️ CAPTAIN APPROVED</span><span>•</span><span>✈️ FIRST CLASS</span><span>•</span>
+          <span>📕 HỘ CHIẾU SGC</span><span>•</span><span>🛫 GATE OPEN</span><span>•</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- 🧑‍✈️ MEET YOUR CAPTAINS SECTION -->
+    <section class="crew-section" id="phi-hanh-doan">
+      <div class="container">
+        <div class="section-header text-center">
+          <h2 class="section-title">Gặp Gỡ Phi Hành Đoàn Lấp Vò</h2>
+          <p class="section-subtitle">Đội ngũ Cơ trưởng &amp; Cơ phó giàu nhiệt huyết, sở hữu chứng chỉ quốc tế, sẵn sàng dẫn dắt chuyến bay tri thức của con.</p>
+        </div>
+
+        <div class="crew-grid">
+          <!-- Captain 1 -->
+          <div class="crew-card">
+            <div class="crew-plane-deco" aria-hidden="true">✈️</div>
+            <div class="crew-avatar">
+              <div class="avatar-ring">
+                <span class="avatar-emoji">🧑‍✈️</span>
+              </div>
+              <div class="crew-badge-rank">CAPTAIN</div>
+            </div>
+            <div class="crew-info">
+              <h3 class="crew-name">Native Speaker</h3>
+              <p class="crew-origin">🇺🇸 Hoa Kỳ / 🇬🇧 Anh Quốc</p>
+              <div class="crew-tags">
+                <span class="crew-tag">TESOL</span>
+                <span class="crew-tag">CELTA</span>
+              </div>
+              <p class="crew-desc">Chuyên gia phản xạ giao tiếp, mang lại ngữ điệu chuẩn bản xứ và môi trường tiếng Anh thực chiến cho mỗi buổi bay.</p>
+            </div>
+            <div class="crew-boarding-pass">
+              <span class="cbp-flight">FLIGHT SGC-NAT</span>
+              <span class="cbp-status status-boarding">● ON DUTY</span>
+            </div>
+          </div>
+
+          <!-- Captain 2 -->
+          <div class="crew-card crew-card-featured">
+            <div class="crew-plane-deco" aria-hidden="true">✈️</div>
+            <div class="crew-avatar">
+              <div class="avatar-ring avatar-ring-gold">
+                <span class="avatar-emoji">👩‍✈️</span>
+              </div>
+              <div class="crew-badge-rank crew-badge-chief">CHIEF CAPTAIN</div>
+            </div>
+            <div class="crew-info">
+              <h3 class="crew-name">Trưởng Phi Hành Đoàn</h3>
+              <p class="crew-origin">🇻🇳 Việt Nam | 5+ Năm Kinh Nghiệm</p>
+              <div class="crew-tags">
+                <span class="crew-tag">TESOL</span>
+                <span class="crew-tag">Cambridge</span>
+                <span class="crew-tag">IELTS 8.0</span>
+              </div>
+              <p class="crew-desc">Thấu hiểu tâm lý trẻ em Việt, dẫn dắt chương trình HATCHEST hiệu quả, xây dựng lộ trình cá nhân hóa cho từng học viên.</p>
+            </div>
+            <div class="crew-boarding-pass">
+              <span class="cbp-flight">FLIGHT SGC-VIP</span>
+              <span class="cbp-status status-boarding">● ON DUTY</span>
+            </div>
+          </div>
+
+          <!-- Captain 3 -->
+          <div class="crew-card">
+            <div class="crew-plane-deco" aria-hidden="true">✈️</div>
+            <div class="crew-avatar">
+              <div class="avatar-ring">
+                <span class="avatar-emoji">🧑‍✈️</span>
+              </div>
+              <div class="crew-badge-rank">FIRST OFFICER</div>
+            </div>
+            <div class="crew-info">
+              <h3 class="crew-name">Cơ Phó Hỗ Trợ</h3>
+              <p class="crew-origin">🇻🇳 Việt Nam | 3+ Năm Kinh Nghiệm</p>
+              <div class="crew-tags">
+                <span class="crew-tag">TESOL</span>
+                <span class="crew-tag">IELTS 7.5</span>
+              </div>
+              <p class="crew-desc">Đồng hành cùng các bé trong từng hoạt động lớp học, đảm bảo không học viên nào bị bỏ lại trên chuyến bay tri thức.</p>
+            </div>
+            <div class="crew-boarding-pass">
+              <span class="cbp-flight">FLIGHT SGC-SUP</span>
+              <span class="cbp-status status-boarding">● ON DUTY</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Floating planes decoration around crew section -->
+        <div class="crew-deco-planes" aria-hidden="true">
+          <div class="cdp cdp-left">
+            <img src="assets/plane.svg" alt="" width="80">
+          </div>
+          <div class="cdp cdp-right">
+            <img src="assets/plane.svg" alt="" width="60">
+          </div>
         </div>
       </div>
     </section>
