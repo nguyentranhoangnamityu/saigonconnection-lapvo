@@ -1994,6 +1994,7 @@ h1, h2, h3, h4, h5, h6 {
   box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
   margin: auto;
   max-width: 480px;
+  max-height: calc(100dvh - 32px);
   width: 90%;
   overflow: hidden;
   outline: none;
@@ -2018,6 +2019,7 @@ h1, h2, h3, h4, h5, h6 {
   overflow: hidden;
   display: flex;
   flex-direction: column;
+  max-height: calc(100dvh - 32px);
   animation: slideUpModal 0.4s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -2047,9 +2049,11 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .modal-ticket-body {
+  flex: 1 1 auto;
+  min-height: 0;
   padding: 28px 24px;
-  max-height: 70vh;
   overflow-y: auto;
+  overscroll-behavior: contain;
 }
 
 .modal-congrats-title {
@@ -2155,6 +2159,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 
 .modal-ticket-foot {
+  flex: 0 0 auto;
   padding: 16px 24px 24px 24px;
   border-top: 1px solid var(--color-border);
   display: flex;

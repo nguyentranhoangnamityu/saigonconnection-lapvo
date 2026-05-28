@@ -369,6 +369,14 @@ document.addEventListener('DOMContentLoaded', () => {
       // Trigger native HTML5 modal dialog
       if (successModal) {
         successModal.showModal();
+        const modalBody = successModal.querySelector('.modal-ticket-body');
+        successModal.focus({ preventScroll: true });
+        requestAnimationFrame(() => {
+          successModal.scrollTop = 0;
+          if (modalBody) {
+            modalBody.scrollTop = 0;
+          }
+        });
       }
 
       // Mark the Landing Page Ticket Status as CONFIRMED / BOARDED (in Green)
